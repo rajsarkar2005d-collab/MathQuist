@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Test - MathQuest</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div style="padding: 20px;">
+        <h1 style="color: var(--text-primary);">CSS Loading Test</h1>
+        <p style="color: var(--text-secondary);">If you see this styled correctly, CSS is working!</p>
+        <button class="option-btn" style="margin: 10px;">Test Button</button>
+        <div class="app-container" style="max-width: 400px; margin: 20px auto; padding: 20px; background: var(--card-bg); border-radius: var(--border-radius);">
+            <h2 style="color: var(--accent-color);">Container Test</h2>
+            <p style="color: var(--text-primary);">If this has a dark background and rounded corners, CSS is working!</p>
+        </div>
+    </div>
+    <script>
+        console.log('JavaScript loaded successfully!');
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.backgroundColor = 'var(--primary-bg)';
+            console.log('CSS Variables:', getComputedStyle(document.documentElement).getPropertyValue('--primary-bg'));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0D1117">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>MathQuest - Math Quiz Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="app-icon">M</div>
+                <h1 class="app-title">MathQuest</h1>
+            </div>
+            <div class="score-display">
+                Score: <span id="score">0</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Start Screen -->
+            <section id="start-screen" class="screen active">
+                <div class="start-container">
+                    <h2>Math Quiz</h2>
+                    <p>Test your math skills!</p>
+                    <button id="start-button" class="primary-button">Start Game</button>
+                    
+                    <div class="settings">
+                        <div class="setting-group">
+                            <h3>Difficulty</h3>
+                            <div class="option-buttons">
+                                <button class="option-btn active" data-difficulty="easy">Easy</button>
+                                <button class="option-btn" data-difficulty="medium">Medium</button>
+                                <button class="option-btn" data-difficulty="hard">Hard</button>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Mode</h3>
+                            <div class="option-buttons">
+                                <button class="option-btn active" data-mode="multiple">Multiple Choice</button>
+                                <button class="option-btn" data-mode="boolean">True/False</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Screen -->
+            <section id="game-screen" class="screen">
+                <div class="game-container">
+                    <div class="question-header">
+                        <div class="timer">
+                            <span id="timer-display">30</span>s
+                        </div>
+                        <div class="question-count">
+                            <span id="current-question">1</span>/<span id="total-questions">10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card">
+                        <div id="question-text" class="question-text">What is 5 + 3?</div>
+                        <div id="options-container" class="options-grid">
+                            <!-- Options will be inserted here by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div id="feedback" class="feedback"></div>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="result-screen" class="screen">
+                <div class="result-container">
+                    <div class="result-header">
+                        <div class="trophy">🏆</div>
+                        <h2>Quiz Complete!</h2>
+                        <p>Great job, <span id="player-name">Player</span>!</p>
+                    </div>
+                    
+                    <div class="result-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="final-score">0</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="accuracy">0%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="time-taken">0s</div>
+                            <div class="stat-label">Time</div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-details">
+                        <div class="detail-item">
+                            <span>Questions:</span>
+                            <span id="total-questions-result">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Correct:</span>
+                            <span id="correct-answers">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>Incorrect:</span>
+                            <span id="incorrect-answers">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button id="play-again-button" class="primary-button">
+                            Play Again
+                        </button>
+                        <button id="menu-button" class="secondary-button">
+                            Main Menu
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

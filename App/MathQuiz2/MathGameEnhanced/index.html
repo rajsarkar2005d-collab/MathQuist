@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0A0E14">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>MathQuest - Brain Training Game</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="app-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="app-title">
+                    <h1>MathQuest</h1>
+                    <p>Train Your Brain</p>
+                </div>
+            </div>
+            <div class="user-info" id="user-info">
+                <div class="user-avatar" id="user-avatar">P</div>
+                <span class="score-display" id="score-display">0</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Start Screen -->
+            <section id="start-screen" class="screen active">
+                <div class="mode-selection">
+                    <h2>Select Game Mode</h2>
+                    <div class="mode-buttons">
+                        <button class="mode-btn" data-mode="multiple">
+                            <i class="fas fa-list-ol"></i>
+                            <span>Multiple Choice</span>
+                        </button>
+                        <button class="mode-btn" data-mode="boolean">
+                            <i class="fas fa-check-double"></i>
+                            <span>True/False</span>
+                        </button>
+                        <button class="mode-btn" data-mode="speed">
+                            <i class="fas fa-bolt"></i>
+                            <span>Speed Challenge</span>
+                        </button>
+                        <button class="mode-btn" data-mode="puzzle">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Brain Puzzle</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-container">
+                    <div class="setting-card">
+                        <h3>Player Name</h3>
+                        <input type="text" id="player-name" placeholder="Enter your name" value="Player" maxlength="12">
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>Difficulty</h3>
+                        <div class="option-buttons" id="difficulty-buttons">
+                            <button class="option-btn" data-difficulty="easy">Easy</button>
+                            <button class="option-btn active" data-difficulty="medium">Medium</button>
+                            <button class="option-btn" data-difficulty="hard">Hard</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <div class="toggle-container">
+                            <h3>Timer</h3>
+                            <label class="switch">
+                                <input type="checkbox" id="timer-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>Number of Questions</h3>
+                        <div class="option-buttons" id="question-count-buttons">
+                            <button class="option-btn" data-count="5">5</button>
+                            <button class="option-btn active" data-count="10">10</button>
+                            <button class="option-btn" data-count="15">15</button>
+                            <button class="option-btn" data-count="20">20</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-game" class="primary-btn start-btn">
+                    <i class="fas fa-play"></i> Start Game
+                </button>
+            </section>
+
+            <!-- Game Screen -->
+            <section id="game-screen" class="screen">
+                <div class="game-header">
+                    <div class="game-info">
+                        <div class="question-counter">
+                            <span id="current-question">1</span>/<span id="total-questions">10</span>
+                        </div>
+                        <div class="timer-container" id="timer-container">
+                            <i class="fas fa-clock"></i>
+                            <span id="timer">30</span>s
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-text" id="question-text">
+                        Loading question...
+                    </div>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be inserted here by JavaScript -->
+                    </div>
+
+                    <div class="puzzle-container" id="puzzle-container">
+                        <!-- Brain Puzzle specific UI will be inserted here -->
+                    </div>
+                </div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="game-controls">
+                    <button id="next-question" class="primary-btn hidden">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="results-screen" class="screen">
+                <div class="results-card">
+                    <div class="trophy-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>Quiz Complete!</h2>
+                    <p class="results-subtitle">Great job, <span id="player-name-display">Player</span>!</p>
+                    
+                    <div class="results-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="final-score">0</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="accuracy">0%</div>
+                            <div class="stat-label">Accuracy</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="time-taken">0s</div>
+                            <div class="stat-label">Time</div>
+                        </div>
+                    </div>
+
+                    <div class="results-details">
+                        <div class="detail-item">
+                            <span>Questions:</span>
+                            <span id="total-questions-result">0</span>
+                        </div>
+                        <div class="detail-item correct">
+                            <span>Correct:</span>
+                            <span id="correct-answers">0</span>
+                        </div>
+                        <div class="detail-item incorrect">
+                            <span>Incorrect:</span>
+                            <span id="incorrect-answers">0</span>
+                        </div>
+                        <div class="detail-item">
+                            <span>High Score:</span>
+                            <span id="high-score-display">0</span>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button id="play-again" class="primary-btn">
+                            <i class="fas fa-redo"></i> Play Again
+                        </button>
+                        <button id="back-to-menu" class="secondary-btn">
+                            <i class="fas fa-home"></i> Main Menu
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
